@@ -1,0 +1,18 @@
+# Files that are required to run this project
+
+# --> For Machine Learning and analysis purposes
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+scikit-learn
+imblearn
+xgboost
+lightgbm
+
+# --> For running the app
+flask
+joblib
+json
+Jinja2

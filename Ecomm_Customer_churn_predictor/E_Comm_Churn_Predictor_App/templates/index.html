@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Connecting to the stylesheet -->
+    <link rel="stylesheet" href="static/style.css">
+    <title>Churn Predictor App</title>
+</head>
+<body>
+    <h1>E-Commerce Customer Churn Predictor</h1>
+
+    <div class="form-container">
+        <h2>Please enter the details below:</h2>
+
+        <form method="post">
+            <div class="line-alignment">
+                <input type="number" name="Tenure" min="0" placeholder="Tenure" required>
+
+                <div class="select-wrapper">
+                    <label for="preferredlogindevice">Preferred Login Device:</label>
+                    <select type="text" name="PreferredLoginDevice" id="preferredlogindevice">
+                        <option value="Mobile Phone">Mobile Phone</option>
+                        <option value="Phone">Phone</option>
+                        <option value="Computer">Computer</option>
+                    </select>
+                </div>
+
+                <input type="number" name="CityTier" min="1" max="3" placeholder="City Tier" required>
+            </div>
+            
+            <div class="line-alignment">
+                <input type="number" name="WarehouseToHome" min="0" placeholder="Distance from Warehouse to Home" required>
+
+                <div class="select-wrapper">
+                    <label for="preferredpaymentmode">Preferred Payment Mode:</label>
+                    <select name="PreferredPaymentMode" id="preferredpaymentmode">
+                        <option value="E wallet">E Wallet</option>
+                        <option value="Debit Csrd">Debit Card</option>
+                        <option value="COD">COD</option>
+                        <option value="CC">Credit Card</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                    </select>
+                </div>         
+            </div>
+
+            <div class="line-alignment">
+
+                <fieldset class="radio-group">   
+                    <legend>Gender:</legend>
+                    <div class="radio-options-wrapper">
+                        <input type="radio" name="Gender" id="gender_male" value="Male" required>
+                        <label for="gender_male">Male</label>
+                        <input type="radio" name="Gender" id="gender_female" value="Female">
+                        <label for="gender_female">Female</label>
+                    </div>
+                </fieldset>
+                
+                <div class="input-pair-wrapper">
+                    <input type="number" name="HourSpendOnApp" min="0" placeholder="Hours Spent on App" required>
+
+                    <input type="number" name="NumberOfDeviceRegistered" min="0" placeholder="Number of Devices Registered" required>
+                </div>
+                
+            </div>
+            
+            <div class="line-alignment">
+
+                <div class="select-wrapper">
+                    <label for="preferredordercat">Preferred Order Category:</label>
+                    <select name="PreferedOrderCat" id="preferredordercat">
+                        <option value="Fashion">Fashion</option>
+                        <option value="Laptop & Accessory">Laptop & Accessory</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Others">Others</option>
+                        <option value="Mobile Phone">Mobile Phone</option>
+                        <option value="Grocery">Grocery</option>
+                    </select>
+                </div>
+
+                <input type="number" name="SatisfactionScore" placeholder="Satisfaction Score" min="1" max="5" required>
+            </div>
+            
+            <div class="line-alignment">
+                <div class="select-wrapper">
+                    <label for="maritalstatus">Marital Status:</label>
+                    <select name="MaritalStatus" id="maritalstatus">
+                        <option value="Divorced">Divorced</option>
+                        <option value="Married">Married</option>
+                        <option value="Single">Single</option>
+                    </select>
+                </div>
+
+                <input type="number" name="NumberOfAddress" min="0" placeholder="Number of Addresses" required>
+            </div>
+            
+
+            <div class="line-alignment">
+
+                <fieldset class="radio-group">
+                    <legend>Complain:</legend>
+                    <div class="radio-options-wrapper">
+                        <input type="radio" name="Complain" id="complain_yes" value="1" required>
+                        <label for="complain_yes">Yes</label>
+                        <input type="radio" name="Complain" id="complain_no" value="0">
+                        <label for="complain_no">No</label>
+                    </div>
+                </fieldset>              
+
+                <div class="input-pair-wrapper">
+                    <input type="number" name="OrderAmountHikeFromlastYear" min="0" placeholder="Order Amount Hike from Last Year" required>
+
+                    <input type="number" name="CouponUsed" min="0" placeholder="Coupons Used" required>
+                </div>
+            </div>
+
+            <div class="line-alignment">
+                <input type="number" name="OrderCount" min="0" placeholder="Order Count" required>
+
+                <div class="input-pair-wrapper">
+                    <input type="number" name="DaySinceLastOrder" min="0" placeholder="Days since Last Order" required>
+
+                    <input type="number" name="CashbackAmount" min="0" placeholder="Cashback Amount" required>
+                </div>
+            </div>
+            
+            <div class="button-row">
+                <input type="submit" value="Predict">
+                <input type="reset" value="Reset">
+            </div>
+        </form>
+
+        {% if outcome %}
+        <hr>
+            <div class="prediction-result">
+                <h3>Prediction:</h3>
+                <p class="prediction-text {{ 'prediction-churn' if 'CHURN' in outcome else 'prediction-not-churn' }}">
+                    {{outcome}}
+                </p>
+            </div>
+        {% endif%}
+
+    </div>
+    
+</body>
+</html>

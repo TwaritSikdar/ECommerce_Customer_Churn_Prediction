@@ -1,0 +1,24 @@
+# Some jupyter notebook files
+Customer_Churn_Prediction(E-Commerce) copy.ipynb
+Customer_Churn_Prediction(E-Commerce).ipynb
+
+# Folders
+.ipynb_checkpoints/
+images
+
+# Some python files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore virtual environment folders
+env/
+venv/
+ENV/
+.venv/
+
+# Other files
+GeminiReadmePrompt.txt
+E Comm.xlsx
+online_retail_customer_churn.csv

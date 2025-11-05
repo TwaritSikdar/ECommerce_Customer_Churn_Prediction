@@ -1,0 +1,7 @@
+# Libraries required to run the app
+pandas
+json
+joblib
+flask
+scikit-learn
+xgboost

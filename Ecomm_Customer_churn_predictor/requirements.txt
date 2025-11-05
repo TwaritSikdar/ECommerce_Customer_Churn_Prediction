@@ -1,0 +1,9 @@
+# For building and saving the model
+pandas
+joblib
+json
+scikit-learn
+xgboost
+
+# Running the app
+flask

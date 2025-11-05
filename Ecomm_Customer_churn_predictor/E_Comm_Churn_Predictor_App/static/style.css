@@ -1,0 +1,350 @@
+:root {
+    /* Primary colors */
+    --color-primary: Chartreuse;
+    --color-secondary: Blue;
+    --color-tertiary: #555555;
+
+    /* Text and Background color */
+    --color-background: #444444;
+    --color-text-light: #ffffff;
+    --color-text-dark: #222222;
+
+    /* Input/Form colors*/
+    --color-input-bg: var(--color-tertiary);
+    --color-input-border: var(--color-secondary);
+
+    /* Feedback / Alert Colors */
+    --color-success: #28a745;
+    --color-error: #dc3545;
+
+    /* Button colors */
+    --color-button-bg: var(--color-secondary);
+    --color-button-text: var(--color-text-light);
+}
+
+
+/* Importing fonts */
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 900;
+    src: url('fonts/Poppins-Black.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 800;
+    src: url('fonts/Poppins-ExtraBold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    src: url('fonts/Poppins-Bold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    src: url('fonts/Inter-VariableFont_opsz\,wght.woff2') format('woff2 supports variations'),
+         url('fonts/Inter-VariableFont_opsz\,wght.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 100 900;
+    src: url('fonts/OpenSans-VariableFont_wdth\,wght.woff2') format('woff2 supports variations'),
+         url('fonts/OpenSans-VariableFont_wdth\,wght.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto Mono';
+    font-style: normal;
+    font-weight: 100 900;
+    src: url('fonts/RobotoMono-VariableFont_wght.woff2') format('woff2 supports variations'),
+         url('fonts/RobotoMono-VariableFont_wght.woff2') format('woff2');
+}
+
+
+/* Styling the elements int he app */
+h1 {
+    text-align: center;
+    font-family: 'Poppins';
+    color: var(--color-primary);
+    font-weight: 900;
+}
+
+body {
+    background-color: var(--color-background);
+}
+
+hr {
+    height: 0;
+    border: none;
+    border-top:  2px solid var(--color-tertiary);
+    margin: 20px 0;
+}
+
+input[type="number"] {
+    background-color: var(--color-input-bg);
+    color: var(--color-text-light);
+    border: 1px solid var(--color-input-border);
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-family: 'Roboto Mono';
+
+}
+
+input[type="number"]::-webkit-input-placeholder {
+    color: var(--color-text-light);
+    text-align: center;
+    font-family: 'Roboto Mono';
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+    display: none;
+    cursor: pointer;
+}
+
+input[type="submit"],
+input[type="reset"] {
+    border-radius: 50px;
+    padding: 10px 30px;
+    background-color: var(--color-button-bg);
+    color: var(--color-button-text);
+    border: none;
+    font-family: 'Open Sans';
+    font-weight: bolder;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.form-container {
+    width: 70%;
+    margin: auto;
+    padding: 15px;
+    border: 3px solid var(--color-secondary);
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 7px 7px var(--color-secondary);
+    background-image: linear-gradient(to bottom, var(--color-primary), GreenYellow);
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.form-container h2 {
+    color: var(--color-secondary);
+    font-family: 'Inter';
+    font-weight: 800;
+}
+
+.line-alignment {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 20px;
+    width: 96%;
+    justify-content: space-between;
+    padding: 0;
+    margin: 0 auto 15px auto;
+}
+
+.line-alignment > * {
+    flex: 1 1 40%;
+    max-width: 47%;
+}
+
+.input-pair-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+}
+
+.input-pair-wrapper input[type="number"] {
+    flex: 1;
+    width: auto;
+}
+
+.select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.select-wrapper select {
+    flex-grow: 1;
+    background-color: var(--color-input-bg);
+    color: var(--color-text-light);
+    border: 1px solid var(--color-input-border);
+    padding: 8px 12px;
+    border-radius: 5px;
+    width: auto;
+    font-family: 'Open Sans';
+    font-weight: 600;
+}
+
+.radio-group {
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: block;
+}
+
+.radio-group legend {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 5px;
+    padding-right: 0;
+}
+
+.radio-options-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.radio-options-wrapper input[type="radio"] + label {
+    position: relative;
+    padding-left: 0;
+    cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0 5px 0 0;
+    width: 1em;
+    height: 1em;
+    border: none;
+    cursor: pointer;
+}
+
+.radio-options-wrapper label::before {
+    content: '';
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: 50%;
+    border: 2px solid var(--color-secondary);
+    background-color: transparent;
+    margin-right: 5px;
+    vertical-align: middle;
+    transition: all 0.2s;
+}
+
+.radio-options-wrapper input[type="radio"]:checked + label::before {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+}
+
+.select-wrapper label,
+.radio-group legend,
+.radio-options-wrapper label {
+    white-space: nowrap;
+    font-family: 'Inter';
+    font-weight: bold;
+    color: var(--color-secondary); 
+}
+
+.button-row {
+    display: flex;
+    gap: 20px;
+    width: 96%;
+    margin: 15px auto 5px auto;
+    justify-content: space-between;
+}
+
+.button-row input[type="submit"],
+.button-row input[type="reset"] {
+    flex: 1;
+    padding: 10px 0;
+    max-width: 47%;
+}
+
+.prediction-result {
+    margin-top: 15px;
+    padding: 15px;
+    border: 3px solid var(--color-secondary);
+    border-radius: 3px;
+    text-align: center;
+}
+
+.prediction-result h3 {
+    font-family: 'Open Sans';
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.prediction-text {
+    font-family: 'Inter';
+    font-size: 1.5em;
+    font-weight: 500; 
+}
+
+.prediction-churn {
+    color: var(--color-error);
+}
+
+.prediction-not-churn {
+    color: var(--color-success)
+}
+
+
+/* CSS styling for smaller screens */
+@media (max-width: 768px) {
+
+    .form-container {
+        width: 90%;
+    }
+
+    .line-alignment {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        margin: 0 auto 15px auto;
+
+    }
+
+    .line-alignment > * {
+        max-width: 100%;
+    }
+
+    .input-pair-wrapper {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .radio-options-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .button-row {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .button-row input[type="submit"],
+    .button-row input[type="reset"] {
+        max-width: 100%;
+    }
+}
